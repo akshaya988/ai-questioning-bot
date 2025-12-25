@@ -1,0 +1,193 @@
+:root {
+  --bg: #000;
+  --card: #0d0d0d;
+  --text: #fff;
+  --muted: #9a9a9a;
+  --border: #1f1f1f;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #111, #000);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== GRID LAYOUT ===== */
+.hero {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr; /* tighter + balanced */
+  padding: 80px 120px;
+  align-items: center;
+}
+
+/* ===== LEFT SIDE ===== */
+.hero-left {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* ===== STATE HANDLING ===== */
+.state {
+  width: 100%;
+  max-width: 640px;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+
+.state.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ===== HERO TITLE (BIG & PREMIUM) ===== */
+.hero-title {
+  font-size: clamp(68px, 7.5vw, 104px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+  margin: 0 0 26px;
+
+  background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: 0 0 40px rgba(255,255,255,0.12);
+}
+
+/* ===== DESCRIPTION ===== */
+.hero-left p {
+  color: #b5b5b5;
+  font-size: 18px;
+  max-width: 440px;
+  line-height: 1.65;
+  margin-bottom: 40px;
+}
+
+/* ===== BUTTON ===== */
+.primary-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 16px 38px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 36px rgba(255,255,255,0.18);
+}
+
+.back-btn {
+  margin-top: 16px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* ===== AI CARD ===== */
+.ai-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.7);
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-dot {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+}
+
+.ai-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.ai-subtext {
+  font-size: 14px;
+  color: #8a8a8a;
+  margin: 14px 0 20px;
+}
+
+/* ===== INPUT ===== */
+.ai-input {
+  display: flex;
+  gap: 10px;
+}
+
+.ai-input input {
+  flex: 1;
+  padding: 14px;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+  color: white;
+}
+
+.ai-input button {
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 12px;
+  padding: 0 24px;
+}
+
+/* ===== OUTPUT ===== */
+.ai-output {
+  margin-top: 20px;
+  min-height: 120px;
+  padding: 18px;
+  background: #0b0b0b;
+  border: 1px solid #1f1f1f;
+  border-radius: 14px;
+}
+
+.placeholder {
+  color: #777;
+}
+
+/* ===== RIGHT SIDE ===== */
+.hero-right {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-left: -60px; /* controlled pull */
+}
+
+.robot {
+  width: 480px; /* dominant hero */
+  animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 60px 120px rgba(255,255,255,0.22));
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-22px); }
+  100% { transform: translateY(0); }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Questing Bot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <section class="hero">
+
+    <!-- LEFT SIDE -->
+    <div class="hero-left">
+
+      <!-- INTRO -->
+      <div class="state active" id="introState">
+       <h1 class="hero-title">The AI-Powered Questing Bot</h1>
+
+        <p>
+          Questing Bot uses AI automation to deliver clear,
+          intelligent answers instantly.
+        </p>
+        <button class="primary-btn" onclick="showAsk()">Get Started</button>
+      </div>
+
+      <!-- ASK -->
+      <div class="state" id="askState">
+        <div class="ai-card">
+
+          <div class="ai-header">
+            <span class="ai-dot"></span>
+            <h2>AI Console</h2>
+          </div>
+
+          <p class="ai-subtext">
+            Ask anything. The AI will reason and respond.
+          </p>
+
+          <div class="ai-input">
+            <input id="questionInput" placeholder="Type your question…" />
+            <button onclick="askQuestion()">Ask</button>
+          </div>
+
+          <div class="ai-output" id="answerBox">
+            <span class="placeholder">Waiting for your question…</span>
+          </div>
+
+          <button class="back-btn" onclick="showIntro()">← Back</button>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE (ROBOT STAYS HERE ALWAYS) -->
+    <div class="hero-right">
+      <img src="robo.png" alt="AI Robot" class="robot" />
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
